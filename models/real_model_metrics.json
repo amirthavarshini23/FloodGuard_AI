@@ -1,0 +1,315 @@
+{
+  "evaluation_timestamp": "2026-10-25T16:45:00Z",
+  "task": "6-Hour Ahead River Water Level Forecasting",
+  "units": "meters (m)",
+  "prediction_horizon_hours": 6,
+  "stations": {
+    "Nandambakkam CheckDam": {
+      "station_name": "Nandambakkam CheckDam",
+      "district": "Chennai",
+      "river": "Adyar",
+      "basin": "East flowing rivers between Pennar and Kanyakumari",
+      "latitude": 13.01611111,
+      "longitude": 80.18277778,
+      "nearest_rain_station": "SGSWRDC Campus (Tharamani site)",
+      "rain_station_dist_km": 7.53,
+      "sample_counts": {
+        "total": 14196,
+        "train": 9931,
+        "val": 2123,
+        "test": 2130
+      },
+      "date_ranges": {
+        "train": "2022-01-02 04:00:00 to 2024-11-21 10:00:00",
+        "val": "2024-11-21 17:00:00 to 2025-04-23 07:00:00",
+        "test": "2025-04-29 01:00:00 to 2025-12-31 04:00:00"
+      },
+      "models": {
+        "persistence_baseline": {
+          "algorithm": "Persistence Baseline (W_{t+6} = W_t)",
+          "val_rmse": 0.1311,
+          "mae_meters": 0.0442,
+          "rmse_meters": 0.4781,
+          "r2_score": 0.966,
+          "mae_improvement_over_baseline_pct": 0.0,
+          "rmse_improvement_over_baseline_pct": 0.0
+        },
+        "ridge_regression": {
+          "algorithm": "Ridge Regression (alpha=500.0)",
+          "val_rmse": 0.257,
+          "mae_meters": 0.0925,
+          "rmse_meters": 0.4234,
+          "r2_score": 0.9733,
+          "mae_improvement_over_baseline_pct": -109.42,
+          "rmse_improvement_over_baseline_pct": 11.44
+        },
+        "hist_gradient_boosting": {
+          "algorithm": "Histogram Gradient Boosting Regressor",
+          "val_rmse": 0.1208,
+          "mae_meters": 2.5112,
+          "rmse_meters": 2.7903,
+          "r2_score": -0.1594,
+          "mae_improvement_over_baseline_pct": -5585.64,
+          "rmse_improvement_over_baseline_pct": -483.61
+        },
+        "random_forest": {
+          "algorithm": "Random Forest Regressor (100 Trees, Depth 12)",
+          "val_rmse": 0.2045,
+          "mae_meters": 1.3511,
+          "rmse_meters": 1.5366,
+          "r2_score": 0.6484,
+          "mae_improvement_over_baseline_pct": -2958.99,
+          "rmse_improvement_over_baseline_pct": -221.39
+        }
+      },
+      "best_model": {
+        "algorithm_key": "ridge_regression",
+        "algorithm_name": "Ridge Regression (alpha=500.0)",
+        "rmse_meters": 0.4234,
+        "mae_meters": 0.0925,
+        "improved_on_persistence": true,
+        "best_ml_candidate": {
+          "algorithm_key": "ridge_regression",
+          "algorithm_name": "Ridge Regression (alpha=500.0)",
+          "rmse_meters": 0.4234,
+          "mae_meters": 0.0925
+        }
+      }
+    },
+    "Virudhachalam Anicut": {
+      "station_name": "Virudhachalam Anicut",
+      "district": "Cuddalore",
+      "river": "--",
+      "basin": "East flowing rivers between Pennar and Kanyakumari",
+      "latitude": 11.47805556,
+      "longitude": 79.38138889,
+      "nearest_rain_station": "Sethiathope Anicut TARG",
+      "rain_station_dist_km": 18.27,
+      "sample_counts": {
+        "total": 9946,
+        "train": 6956,
+        "val": 1485,
+        "test": 1493
+      },
+      "date_ranges": {
+        "train": "2022-03-03 16:00:00 to 2025-06-06 11:00:00",
+        "val": "2025-06-06 18:00:00 to 2025-09-12 05:00:00",
+        "test": "2025-09-13 13:00:00 to 2025-12-31 17:00:00"
+      },
+      "models": {
+        "persistence_baseline": {
+          "algorithm": "Persistence Baseline (W_{t+6} = W_t)",
+          "val_rmse": 0.0547,
+          "mae_meters": 0.0298,
+          "rmse_meters": 0.1456,
+          "r2_score": 0.9649,
+          "mae_improvement_over_baseline_pct": 0.0,
+          "rmse_improvement_over_baseline_pct": 0.0
+        },
+        "ridge_regression": {
+          "algorithm": "Ridge Regression (alpha=500.0)",
+          "val_rmse": 0.0975,
+          "mae_meters": 0.1233,
+          "rmse_meters": 0.209,
+          "r2_score": 0.9276,
+          "mae_improvement_over_baseline_pct": -313.64,
+          "rmse_improvement_over_baseline_pct": -43.57
+        },
+        "hist_gradient_boosting": {
+          "algorithm": "Histogram Gradient Boosting Regressor",
+          "val_rmse": 0.1675,
+          "mae_meters": 0.1629,
+          "rmse_meters": 0.3931,
+          "r2_score": 0.7439,
+          "mae_improvement_over_baseline_pct": -446.36,
+          "rmse_improvement_over_baseline_pct": -170.0
+        },
+        "random_forest": {
+          "algorithm": "Random Forest Regressor (100 Trees, Depth 12)",
+          "val_rmse": 0.1644,
+          "mae_meters": 0.061,
+          "rmse_meters": 0.2113,
+          "r2_score": 0.9261,
+          "mae_improvement_over_baseline_pct": -104.49,
+          "rmse_improvement_over_baseline_pct": -45.1
+        }
+      },
+      "best_model": {
+        "algorithm_key": "persistence_baseline",
+        "algorithm_name": "Persistence Baseline (W_{t+6} = W_t)",
+        "rmse_meters": 0.1456,
+        "mae_meters": 0.0298,
+        "improved_on_persistence": false,
+        "best_ml_candidate": {
+          "algorithm_key": "ridge_regression",
+          "algorithm_name": "Ridge Regression (alpha=500.0)",
+          "rmse_meters": 0.209,
+          "mae_meters": 0.1233
+        }
+      }
+    },
+    "Kamuthi Bridge": {
+      "station_name": "Kamuthi Bridge",
+      "district": "Ramanathapuram",
+      "river": "Gundar",
+      "basin": "East flowing rivers between Pennar and Kanyakumari",
+      "latitude": 9.41722222,
+      "longitude": 78.36833333,
+      "nearest_rain_station": "Kamudhi -ARG",
+      "rain_station_dist_km": 0.76,
+      "sample_counts": {
+        "total": 11948,
+        "train": 8357,
+        "val": 1786,
+        "test": 1793
+      },
+      "date_ranges": {
+        "train": "2022-11-20 20:00:00 to 2025-02-08 06:00:00",
+        "val": "2025-02-09 23:00:00 to 2025-06-21 09:00:00",
+        "test": "2025-06-21 16:00:00 to 2025-12-29 04:00:00"
+      },
+      "models": {
+        "persistence_baseline": {
+          "algorithm": "Persistence Baseline (W_{t+6} = W_t)",
+          "val_rmse": 0.0117,
+          "mae_meters": 1.1957,
+          "rmse_meters": 4.2931,
+          "r2_score": -0.8152,
+          "mae_improvement_over_baseline_pct": 0.0,
+          "rmse_improvement_over_baseline_pct": 0.0
+        },
+        "ridge_regression": {
+          "algorithm": "Ridge Regression (alpha=500.0)",
+          "val_rmse": 0.0227,
+          "mae_meters": 2.298,
+          "rmse_meters": 4.4847,
+          "r2_score": -0.9808,
+          "mae_improvement_over_baseline_pct": -92.18,
+          "rmse_improvement_over_baseline_pct": -4.46
+        },
+        "hist_gradient_boosting": {
+          "algorithm": "Histogram Gradient Boosting Regressor",
+          "val_rmse": 0.0426,
+          "mae_meters": 0.7869,
+          "rmse_meters": 3.2778,
+          "r2_score": -0.0582,
+          "mae_improvement_over_baseline_pct": 34.19,
+          "rmse_improvement_over_baseline_pct": 23.65
+        },
+        "random_forest": {
+          "algorithm": "Random Forest Regressor (100 Trees, Depth 12)",
+          "val_rmse": 0.011,
+          "mae_meters": 0.7738,
+          "rmse_meters": 3.2715,
+          "r2_score": -0.0541,
+          "mae_improvement_over_baseline_pct": 35.29,
+          "rmse_improvement_over_baseline_pct": 23.8
+        }
+      },
+      "best_model": {
+        "algorithm_key": "random_forest",
+        "algorithm_name": "Random Forest Regressor (100 Trees, Depth 12)",
+        "rmse_meters": 3.2715,
+        "mae_meters": 0.7738,
+        "improved_on_persistence": true,
+        "best_ml_candidate": {
+          "algorithm_key": "random_forest",
+          "algorithm_name": "Random Forest Regressor (100 Trees, Depth 12)",
+          "rmse_meters": 3.2715,
+          "mae_meters": 0.7738
+        }
+      }
+    },
+    "Parthibanur Regulator": {
+      "station_name": "Parthibanur Regulator",
+      "district": "Sivaganga",
+      "river": "Gundar",
+      "basin": "East flowing rivers between Pennar and Kanyakumari",
+      "latitude": 9.63472222,
+      "longitude": 78.47166667,
+      "nearest_rain_station": "Parthibanur Regulator",
+      "rain_station_dist_km": 0.17,
+      "sample_counts": {
+        "total": 4501,
+        "train": 3144,
+        "val": 669,
+        "test": 676
+      },
+      "date_ranges": {
+        "train": "2023-11-24 11:00:00 to 2025-06-03 15:00:00",
+        "val": "2025-06-03 22:00:00 to 2025-07-09 10:00:00",
+        "test": "2025-07-09 17:00:00 to 2025-12-29 04:00:00"
+      },
+      "models": {
+        "persistence_baseline": {
+          "algorithm": "Persistence Baseline (W_{t+6} = W_t)",
+          "val_rmse": 1.4253,
+          "mae_meters": 0.0585,
+          "rmse_meters": 0.3698,
+          "r2_score": 0.9996,
+          "mae_improvement_over_baseline_pct": 0.0,
+          "rmse_improvement_over_baseline_pct": 0.0
+        },
+        "ridge_regression": {
+          "algorithm": "Ridge Regression (alpha=10.0)",
+          "val_rmse": 1.1351,
+          "mae_meters": 0.1445,
+          "rmse_meters": 0.3055,
+          "r2_score": 0.9997,
+          "mae_improvement_over_baseline_pct": -147.17,
+          "rmse_improvement_over_baseline_pct": 17.39
+        },
+        "hist_gradient_boosting": {
+          "algorithm": "Histogram Gradient Boosting Regressor",
+          "val_rmse": 1.4328,
+          "mae_meters": 3.657,
+          "rmse_meters": 11.929,
+          "r2_score": 0.5665,
+          "mae_improvement_over_baseline_pct": -6154.48,
+          "rmse_improvement_over_baseline_pct": -3125.95
+        },
+        "random_forest": {
+          "algorithm": "Random Forest Regressor (100 Trees, Depth 12)",
+          "val_rmse": 1.3641,
+          "mae_meters": 1.3714,
+          "rmse_meters": 2.3074,
+          "r2_score": 0.9838,
+          "mae_improvement_over_baseline_pct": -2245.44,
+          "rmse_improvement_over_baseline_pct": -524.0
+        }
+      },
+      "best_model": {
+        "algorithm_key": "ridge_regression",
+        "algorithm_name": "Ridge Regression (alpha=10.0)",
+        "rmse_meters": 0.3055,
+        "mae_meters": 0.1445,
+        "improved_on_persistence": true,
+        "best_ml_candidate": {
+          "algorithm_key": "ridge_regression",
+          "algorithm_name": "Ridge Regression (alpha=10.0)",
+          "rmse_meters": 0.3055,
+          "mae_meters": 0.1445
+        }
+      }
+    }
+  },
+  "pooled_evaluation": {
+    "test_sample_count": 6092,
+    "persistence_baseline": {
+      "algorithm": "Persistence Baseline (W_{t+6} = W_t)",
+      "mae_meters": 0.3812,
+      "rmse_meters": 2.3505,
+      "r2_score": 0.9901,
+      "mae_improvement_over_baseline_pct": 0.0,
+      "rmse_improvement_over_baseline_pct": 0.0
+    },
+    "ridge_regression": {
+      "algorithm": "Ridge Regression (Pooled with Station Intercepts)",
+      "mae_meters": 0.5395,
+      "rmse_meters": 1.8776,
+      "r2_score": 0.9937,
+      "mae_improvement_over_baseline_pct": -41.55,
+      "rmse_improvement_over_baseline_pct": 20.12
+    }
+  }
+}
